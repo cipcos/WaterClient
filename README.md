@@ -1,9 +1,12 @@
+<img src="img/icon-256.png" alt="AquaClient logo" width="128">
+
 # AquaClient website
 
 Information site for the AquaClient launcher. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html`: page text
 - `app.js`: module list and pixel-art scene
+- `img/`: logo and launcher pictures
 - `style.css`: layout and the Aqua and Fire colors
 - `fonts/`: self-hosted fonts with their licenses
 

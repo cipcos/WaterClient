@@ -4,49 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AquaClient Launcher</title>
-<meta name="claude:search" content="Information website for AquaClient, a third-party Windows launcher and Fabric mod for Minecraft Java Edition. Visitors switch between Aqua and Fire modes to see every module, and read how sign-in, stored data and setup work. Pixel-art underground scene on a dark ocean or lava palette.">
+<meta name="claude:search" content="Information website for AquaClient, a third-party Windows launcher and Fabric mod for Minecraft Java Edition. Visitors switch between Aqua and Fire looks, see launcher pictures and every module, and read how sign-in, stored data and setup work. Bright animated pixel-art sea with a leaping dolphin, or a sunset.">
 <meta name="description" content="AquaClient is a third-party Windows launcher and Fabric mod for Minecraft: Java Edition 26.2 and 26.3. See what it does, how sign-in works and what it stores.">
+<meta name="theme-color" content="#0072a0">
+<meta property="og:title" content="AquaClient Launcher">
+<meta property="og:description" content="A third-party Windows launcher and Fabric mod for Minecraft: Java Edition. Not an official Minecraft product.">
+<meta property="og:image" content="https://aquaclient-u2s4.netlify.app/img/icon-512.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 <header>
-  <a class="brand" href="#top">AquaClient</a>
-  <nav aria-label="Main"><a href="#modules">Modules</a><a href="#signin">Sign-in</a><a href="#privacy">Privacy</a><a href="#setup">Setup</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="40" height="40">AquaClient</a>
+  <nav aria-label="Main"><a href="#launcher">Launcher</a><a href="#modules">Modules</a><a href="#signin">Sign-in</a><a href="#privacy">Privacy</a><a href="#setup">Setup</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <div class="switch small" role="group" aria-label="Choose a look">
+    <button id="look-aqua" data-set="aqua" type="button" aria-pressed="true">Aqua</button>
+    <button id="look-fire" data-set="fire" type="button" aria-pressed="false">Fire</button>
+  </div>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="card intro">
+    <img src="img/icon.svg" alt="AquaClient logo: a pixel-art dolphin leaping in front of the sun" width="96" height="96">
     <h1>One launcher, two ways to play</h1>
-    <p class="lead">AquaClient is a Windows launcher and Fabric mod for Minecraft: Java Edition 26.2 and 26.3. Sign in with your own Microsoft account, pick a version and press Play.</p>
-  </div>
-  <div class="get">
-    <p class="btn">Download coming soon</p>
-    <p>Sign-in needs Mojang's approval before release. You must own Minecraft: Java Edition.</p>
+    <p>AquaClient is a Windows launcher and Fabric mod for Minecraft: Java Edition 26.2 and 26.3. Sign in with your own Microsoft account, pick a version and press Play.</p>
+    <p class="actions"><span class="btn off">Download coming soon</span><a class="btn alt" href="#launcher">See the launcher</a></p>
+    <p class="small-print">Sign-in needs Mojang's approval before release. You must own Minecraft: Java Edition.</p>
   </div>
 </section>
-<figure>
-  <canvas id="scene" role="img" aria-label="Pixel-art cutaway of the ground with a player on the surface and ore blocks outlined below"></canvas>
-  <figcaption>Illustration of Block ESP outlining ores underground. Not a screenshot.</figcaption>
-</figure>
 
-<section id="modules" class="band">
+<section id="launcher" class="band">
+  <h2>Everything in one window</h2>
+  <div class="feature">
+    <img class="shot aqua-only" src="img/play-aqua.webp" width="1040" height="640" alt="The launcher's Play page in the Aqua look, with version, memory and a yellow Play button">
+    <img class="shot fire-only" src="img/play-fire.webp" width="1040" height="640" alt="The launcher's Play page in the Fire look while the game downloads">
+    <div><h3>Pick a version and play</h3><p>Choose Minecraft 26.3 or 26.2, set the memory and press Play. The launcher downloads what the game needs and shows its progress.</p></div>
+  </div>
+  <div class="feature flip">
+    <img class="shot" src="img/mods.webp" width="1040" height="640" loading="lazy" alt="The Mods page with buttons to add mods and resource packs">
+    <div><h3>Add your own mods and packs</h3><p>Add Fabric mods and resource packs from your PC, or drag them onto the page. You can turn each mod on or off, and the launcher tells you if a file won't work. Mods can run any code, so only add ones you trust.</p></div>
+  </div>
+  <div class="feature">
+    <img class="shot" src="img/warning.webp" width="1040" height="640" loading="lazy" alt="A warning that asks whether to turn on Block ESP, with a highlighted Keep it off button">
+    <div><h3>Know the rules before you turn it on</h3><p>Switch AquaClient's own features on or off before you start the game. If a feature has a server-rules warning, you see it the first time you turn that feature on.</p></div>
+  </div>
+  <p class="small-print">Launcher pictures show sample accounts and mods.</p>
+</section>
+
+<section id="modules" class="band tint">
   <h2>What each mode includes</h2>
   <div class="split">
-    <p>The mod has two modes, each with its own modules, settings and HUD layout. You switch between them at the top of the in-game menu, which opens with Right Shift.</p>
-    <p class="note"><strong>Check the server's rules first.</strong> Most multiplayer servers treat modules marked <span class="flag">Restricted</span> as cheating, and other modules may be banned too. The client shows a one-time warning when you turn such a module on. Use them only where they are allowed, such as in your own world.</p>
+    <p>The mod has two modes, each with its own modules, settings and HUD layout. Turn modules on in the launcher, or press Right Shift in the game to open the menu.</p>
+    <p><strong>Check the server's rules first.</strong> Many multiplayer servers treat modules marked <span class="flag">Restricted</span> as cheating or don't allow them, and other modules may be banned too. You get a warning the first time you turn on a restricted module, except for Freecam. Use them only where they are allowed, such as in your own world.</p>
   </div>
   <div class="switch" role="group" aria-label="Choose a mode">
-    <button id="mode-aqua" type="button" aria-pressed="true">AquaClient</button>
-    <button id="mode-fire" type="button" aria-pressed="false">Fire Client</button>
+    <button id="mode-aqua" data-set="aqua" type="button" aria-pressed="true">AquaClient</button>
+    <button id="mode-fire" data-set="fire" type="button" aria-pressed="false">Fire Client</button>
   </div>
   <p id="about" aria-live="polite"></p>
   <div id="list"></div>
   <noscript><p>The module list needs JavaScript.</p></noscript>
 </section>
 
-<section id="signin" class="band deep">
+<section id="signin" class="band">
   <h2>You sign in on Microsoft's page</h2>
   <p class="lead">AquaClient never sees your password. The launcher receives sign-in tokens and uses them to confirm that you own the game.</p>
   <ol class="chain">
@@ -57,9 +82,9 @@
   </ol>
 </section>
 
-<section id="privacy" class="band">
+<section id="privacy" class="band tint">
   <h2>Your account data stays on your PC</h2>
-  <div class="split">
+  <div class="split cards">
     <div>
       <h3>What is stored</h3>
       <p>Your sign-in tokens are saved in <code>%APPDATA%\AquaClient\accounts.dat</code>. Windows encrypts the file so that only your Windows user on that PC can read it. If Windows encryption fails, the launcher uses AES-256-GCM with a key file kept beside it, and says so in its logs.</p>
@@ -82,7 +107,7 @@
   <p>This website uses no cookies, analytics or tracking.</p>
 </section>
 
-<section id="setup" class="band deep">
+<section id="setup" class="band">
   <h2>From sign-in to in-game</h2>
   <div class="split">
     <ol class="steps">
@@ -98,12 +123,12 @@
         <li>A Microsoft account that owns Minecraft: Java Edition</li>
         <li>An internet connection for sign-in and the first install</li>
       </ul>
-      <p>You don't need to install Java. Your own <code>mods</code> folder is never changed.</p>
+      <p>You don't need to install Java. Your <code>mods</code> folder only changes when you add, turn off or remove a mod yourself.</p>
     </div>
   </div>
 </section>
 
-<section id="faq" class="band">
+<section id="faq" class="band tint">
   <h2>Questions players ask</h2>
   <details open><summary>Can I use it without buying Minecraft?</summary><p>No. The launcher checks that your account owns Java Edition. Xbox Game Pass accounts with a Java profile also work.</p></details>
   <details><summary>Can I be banned for using it?</summary><p>Yes. Servers set their own rules, and most ban modules such as ESP, tracers, Freecam, aim assistance and combat automation. Check the rules before you join.</p></details>
@@ -113,7 +138,7 @@
 </section>
 </main>
 
-<footer id="contact" class="band deep">
+<footer id="contact" class="band panel">
   <div class="split">
     <div>
       <h2>Contact</h2>

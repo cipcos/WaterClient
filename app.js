@@ -1,5 +1,5 @@
 {
-// Module entries: [name, description, restricted on most servers?]
+// Module entries: [name, description, marked Restricted?]
 const MODES = {
   aqua: {
     about: 'Visual and utility modules for finding things, exploring and keeping track of information.',
@@ -23,20 +23,21 @@ const MODES = {
       'Information': [
         ['HUD', 'Coordinates, FPS, CPS, ping, keystrokes, armor, potion effects and inventory.'],
         ['Minimap', 'Top-down map of loaded terrain, visible players and Stash Scanner finds.'],
-        ['Area Watch', 'Logs the visible players who enter or leave an area you pick, with their paths.'],
+        ['Area Watch', 'Logs the visible players who enter or leave an area you pick, with their paths.', 1],
         ['Waypoint Manager', 'Saves places for each world and server.'],
         ['Chat Keyword Highlighting', 'Highlights your name and chosen words in chat.'],
-        ['TPAHere Manager', 'Sends teleport requests and tracks the replies.']
+        ['TPAHere Manager', 'Sends teleport requests and tracks the replies.', 1]
       ]
     }
   },
   fire: {
-    about: 'Player-versus-player modules in four divisions. Some appear in more than one division.',
+    about: 'Player-versus-player modules in four divisions, plus utilities. Some appear in more than one division.',
     groups: {
       'Crystal': [
         ['Crystal Placement and Breaking Assist', 'Helps place and break end crystals.', 1],
         ['Surround', 'Places obsidian around you.', 1],
         ['Auto Totem', 'Moves a totem to your offhand.', 1],
+        ['Auto Anchor', 'Automates respawn anchor interactions.', 1],
         ['Crystal HUD and Range', 'Shows crystal fight information and range.'],
         ['Counters', 'Counts crystals, totems and obsidian.'],
         ['Target HUD', 'Shows information about your target.']
@@ -59,11 +60,17 @@ const MODES = {
       'Combat': [
         ['Aimbot', 'Turns your view toward the nearest player while you hold left click.', 1],
         ['Auto Totem', 'Moves a totem to your offhand.', 1],
+        ['Auto Anchor', 'Automates respawn anchor interactions.', 1],
         ['Armor HUD and Totem Counter', 'Shows armor and totems left.'],
         ['Combat HUD and Combat Status', 'Shows fight information on screen.'],
         ['Target HUD and Attack Cooldown', 'Shows your target and when your next hit is ready.'],
         ['CPS, Keystrokes, Ping, FPS and Coordinates', 'Shows general information on screen.'],
         ['Custom Crosshair', 'Changes the shape and color of the crosshair.']
+      ],
+      'Utility': [
+        ['Waypoint Manager', 'Saves places for each world and server.'],
+        ['Chat Keyword Highlighting', 'Highlights your name and chosen words in chat.'],
+        ['TPAHere Manager', 'Sends teleport requests and tracks the replies.', 1]
       ]
     }
   }
@@ -72,66 +79,101 @@ const MODES = {
 const root = document.documentElement;
 const $ = id => document.getElementById(id);
 
-// Original pixel art, drawn in code. One block is 12 art pixels.
-const ART = {
-  aqua: { sky: ['#0a6f86', '#0d8799', '#17a2ac', '#35bcbc'], far: '#0b6278', top: '#e2cf8f', soil: '#b99d62', rock: ['#1d4350', '#19394a', '#234c57'], ore: ['#7ff6ff', '#4dffa8', '#ffd84d'], line: '#00e5ff', plant: '#1f8f6a', suit: '#f4fdff' },
-  fire: { sky: ['#4a0d0a', '#6d150c', '#97240d', '#c9430f'], far: '#3a0a09', top: '#a32a1d', soil: '#6d1a14', rock: ['#2b1210', '#231010', '#351713'], ore: ['#ffc21a', '#ff7a00', '#fff0c2'], line: '#ff8a1f', plant: '#e0451b', suit: '#ffe6cf' }
-};
-const rnd = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+// Pixel-art scene behind the introduction, drawn in code. The dolphin is the launcher's own sprite.
+const DOLPHIN = [
+  '                 oo               ',
+  '                obbo              ',
+  '               obbbbo             ',
+  '          ooooobbbbbbooooo        ',
+  'oo      oobbbbbbbbbbbbbbbbboo     ',
+  'obo   oobbbmmmmmmmmmmmbbbbbbboo   ',
+  ' obboobbmmmmtttttttttmmmmmbbekbo  ',
+  '  obobmmmttcccccccccttmmmmmbbbbboo',
+  '  obobmmwwwwwwwwwwwwwwwwwmmmbbbkko',
+  ' obboobwwwwwwwwwwwwwwwwwwwwwwwoo  ',
+  'obo   oowwwwwwwwwwwwwwwwwwoooo    ',
+  'oo      oooowwwwwooowwwoo         ',
+  '            oooo   owwo           ',
+  '                    oo            '
+];
+const INK = { o: '#0b2a3a', b: '#2455b8', m: '#3c7fd0', t: '#00dcc0', w: '#e6faff', e: '#ffffff', k: '#07141c', c: '#00e5ff' };
+const cv = $('scene'), c = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let w = 0, h = 0, clock = 1.75, last = 0, visible = true;
+const rect = (col, x, y, a, b) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(a), Math.round(b)); };
+const mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
+const shade = (stops, y0, y1) => { for (let y = y0; y < y1; y += 2) { const f = (y - y0) / (y1 - y0) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(f)); rect(mix(stops[i], stops[i + 1], f - i), 0, y, w, 2); } };
 
-function draw() {
-  const cv = $('scene'), p = ART[root.dataset.mode], px = 3, B = 12;
-  const w = cv.width = Math.ceil(cv.clientWidth / px), h = cv.height = Math.ceil(cv.clientHeight / px);
-  const c = cv.getContext('2d');
-  const r = (col, x, y, a, b) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(a), Math.round(b)); };
-  const base = Math.round(h * .42);
-  p.sky.forEach((col, i) => r(col, 0, i * base / 4, w, h));
-  for (let x = 0; x < w; x += 6) r(p.far, x, base - 14 - 12 * Math.sin(x / 31) - 8 * rnd(x, 3), 6, h);
-  const cols = Math.ceil(w / B), me = Math.round(cols * .3);
-  const ground = i => base + B * Math.round(Math.sin(i / 3.1) + .5 * Math.sin(i / 1.7));
-  const ores = [];
-  for (let i = 0; i < cols; i++) {
-    const g = ground(i);
-    for (let j = 0, y = g; y < h; j++, y += B) {
-      const col = j === 0 ? p.top : j === 1 ? p.soil : p.rock[Math.floor(rnd(i, j) * 3)];
-      r(col, i * B, y, B, B);
-      for (let k = 0; k < 5; k++) r(k % 2 ? 'rgba(255,255,255,.09)' : 'rgba(0,0,0,.16)', i * B + rnd(i + k, j) * 10, y + rnd(i, j + k * 9) * 10, 2, 2);
-      r('rgba(255,255,255,.07)', i * B, y, B, 1); r('rgba(0,0,0,.2)', i * B, y + B - 1, B, 1);
-      if (j > 2 && y + B < h && rnd(i * 3, j * 7) > .9) ores.push([i, y]);
-    }
-    if (rnd(i, 99) > .62 && Math.abs(i - me) > 1) {
-      const n = 2 + Math.floor(rnd(i, 5) * 5);
-      for (let k = 0; k < n; k++) r(p.plant, i * B + 4 + k % 2 * 2, g - 4 * (k + 1), 3, 4);
-    }
+function size() { w = cv.width = Math.ceil(cv.clientWidth / 4); h = cv.height = Math.ceil(cv.clientHeight / 4); }
+
+function sun(x, y) {
+  const y1 = '#ffd23f', y2 = '#ffe98a';
+  for (const [a, b] of [[-3, -17], [-3, 13]]) { rect(y2, x + a + 2, y + b, 2, 4); rect(y2, x + b, y + a + 2, 4, 2); }
+  for (const [a, b] of [[-13, -13], [10, -13], [-13, 10], [10, 10]]) rect(y2, x + a, y + b, 3, 3);
+  rect(y1, x - 8, y - 10, 16, 20); rect(y1, x - 10, y - 8, 20, 16);
+  rect('#9a5b00', x - 5, y - 4, 2, 3); rect('#9a5b00', x + 3, y - 4, 2, 3);
+  rect('#9a5b00', x - 5, y + 2, 2, 2); rect('#9a5b00', x + 3, y + 2, 2, 2); rect('#9a5b00', x - 3, y + 4, 6, 2);
+}
+function cloud(x, y) { rect('#ffffff', x + 5, y - 4, 12, 4); rect('#ffffff', x, y, 26, 4); rect('#dff5ff', x + 2, y + 4, 26, 2); }
+function fish(x, y, col) { rect(col, x, y + 1, 7, 3); rect(col, x + 1, y, 4, 5); rect(col, x - 3, y, 2, 2); rect(col, x - 3, y + 3, 2, 2); rect(col, x - 1, y + 2, 1, 1); rect('#0b2a3a', x + 4, y + 1, 1, 2); }
+
+function sea(t) {
+  const wide = w > 200, surf = wide ? Math.round(h * .5) : 48, floor = h - 6;
+  shade(['#58c4f6', '#c9effd'], 0, surf);
+  sun(Math.min(w * .9, w - 20), wide ? h * .2 : 22);
+  [[.52, .12], [.74, .3], [.05, .1]].forEach(([a, b], i) => cloud((w * a + t * (1 + i * .4)) % (w + 40) - 30, h * b));
+  shade(['#22c3e6', '#0b6fb5'], surf, h);
+  for (let x = 0; x < w; x += 2) { const d = Math.round(Math.sin(x * .16 + t * 1.8) + Math.sin(x * .05 - t)); rect('#ffffff', x, surf + d, 2, 1); rect('#7fe3f5', x, surf + d + 1, 2, 2); }
+  for (let i = 0; i < w / 30; i++) for (let k = 0; k < 4; k++) rect('rgba(255,255,255,.16)', (i * 37 + t * 1.5) % w + k, surf + 5 + k * 5, 2, 5);
+  rect('#ffe6a3', 0, floor, w, 3); rect('#ebc06c', 0, floor + 3, w, 4);
+  const reef = ['#ff6b8b', '#ff9d6b', '#b48bff'];
+  for (let i = 0, x = 8; x < w; i++, x += 34) {
+    if (i % 2) for (let k = 0; k < 5; k++) rect('#2fcf86', x + Math.round(Math.sin(t * 1.4 + k * .8 + i)), floor - 3 * (k + 1), 2, 3);
+    else { const q = reef[i / 2 % 3]; rect(q, x, floor - 4, 9, 4); rect(q, x - 1, floor - 8, 2, 5); rect(q, x + 4, floor - 10, 2, 7); rect(q, x + 8, floor - 7, 2, 4); }
   }
-  const mx = me * B, my = ground(me);
-  // Tracer lines first, ore blocks on top.
-  ores.forEach(([i, y]) => {
-    const x2 = i * B + 6, y2 = y + 6, x1 = mx + 6, y1 = my - 14, n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
-    if (Math.abs(i - me) < 14) for (let t = 0; t < n; t += 3) r(p.line, x1 + (x2 - x1) * t / n, y1 + (y2 - y1) * t / n, 1, 1);
+  ['#ffd23f', '#ff7bab', '#ffab4a', '#fff27a'].forEach((q, i) => fish((w * (.2 + i * .24) + t * (3 + i)) % (w + 20) - 8, surf + (h - surf) * (.35 + .14 * (i % 3)) + Math.sin(t + i) * 2, q));
+  // The dolphin leaps along an arc on the open right side, then swims under the surface.
+  const u = (t % 7) / 7, x0 = wide ? w * .52 : w * .15, span = wide ? w * .36 : w * .6;
+  const x = x0 + span * u, jump = Math.sin(u * Math.PI) * (wide ? h * .27 : 34), y = surf + 9 - jump;
+  const a = -Math.cos(u * Math.PI) * .7;
+  c.save(); c.beginPath(); c.rect(0, 0, w, surf + 3); c.clip();
+  const z = wide ? 1.5 : 1, co = Math.cos(a) / z, si = Math.sin(a) / z;
+  for (let j = -28; j < 28; j++) for (let i = -28; i < 28; i++) {
+    const k = INK[(DOLPHIN[Math.round(-i * si + j * co + 7)] || '')[Math.round(i * co + j * si + 17)]];
+    if (k) rect(k, x + i, y + j, 1, 1);
+  }
+  c.restore();
+  if (u < .22 || u > .8) for (let i = 0; i < 9; i++) { const p = (u < .22 ? u : u - .8) * 5; rect('#ffffff', x + (i - 4) * (2 + p * 3), surf - Math.abs(Math.sin(p * 2.6 + i * .3)) * (10 - Math.abs(i - 4) * 1.6), 2, 2); }
+}
+
+function sunset(t) {
+  shade(['#5b2a91', '#a8328f', '#f4526b', '#ff9a2e', '#ffc93a', '#ffe58f'], 0, h);
+  sun(Math.min(w * .9, w - 20), w > 200 ? h * .36 : 36);
+  [['#ff7a2a', .7, 9, .06], ['#ff9d2e', .8, 7, .09], ['#ffc53a', .9, 5, .13]].forEach(([q, a, amp, f], i) => {
+    for (let x = 0; x < w; x += 2) { const y = h * a - Math.abs(Math.sin(x * f + t * .5 + i * 2)) * amp - Math.sin(x * .31 + t * 2.1 + i) * 3; rect(q, x, y, 2, h - y); }
   });
-  ores.forEach(([i, y], n) => {
-    const x = i * B, col = p.ore[n % 3];
-    r('#0b1518', x, y, B, B);
-    [[2, 2], [7, 3], [4, 6], [8, 8], [2, 9]].forEach(([a, b]) => r(col, x + a, y + b, 3, 2));
-    c.strokeStyle = p.line; c.strokeRect(x - .5, y - .5, B + 1, B + 1);
-  });
-  // Player figure
-  r('#10232b', mx + 2, my - 8, 3, 8); r('#1b3540', mx + 7, my - 8, 3, 8);
-  r(p.line, mx + 2, my - 17, 8, 9); r(p.suit, mx - 1, my - 17, 3, 8); r(p.suit, mx + 10, my - 17, 3, 8);
-  r(p.suit, mx + 2, my - 25, 8, 8); r('#10232b', mx + 5, my - 22, 5, 3); r(p.line, mx + 8, my - 22, 2, 1);
-  for (let k = 0; k < w / 9; k++) r(p.line, rnd(k, 1) * w, rnd(k, 2) * base * .85, 1 + k % 2, 1 + k % 2);
+  for (let i = 0; i < w / 5; i++) { const s = 4 + i % 5 * 2, y = h - (i * 53 + t * s) % h; rect(i % 3 ? '#fff27a' : '#ff9ecb', (i * 71 + Math.sin(t + i) * 5) % w, y, 1 + i % 2, 1 + i % 2); }
+}
+
+function draw() { (root.dataset.mode === 'fire' ? sunset : sea)(clock); }
+function tick(now) {
+  if (visible && !document.hidden && !still.matches && now - last > 40) { clock += Math.min(.1, (now - last) / 1000); last = now; draw(); }
+  requestAnimationFrame(tick);
 }
 
 function show(mode) {
   root.dataset.mode = mode;
-  for (const m in MODES) $('mode-' + m).setAttribute('aria-pressed', m === mode);
+  document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === mode));
   $('about').textContent = MODES[mode].about;
   $('list').innerHTML = Object.entries(MODES[mode].groups).map(([g, items]) =>
-    `<section><h3>${g}</h3><ul>${items.map(([n, d, f]) => `<li><b>${n}</b>${f ? '<span class="flag">Restricted</span>' : ''}<span>${d}</span></li>`).join('')}</ul></section>`).join('');
+    `<section><h3>${g}</h3><ul>${items.map(([n, d, f]) => `<li><b>${n}</b>${f ? ' <span class="flag">Restricted</span>' : ''}<p>${d}</p></li>`).join('')}</ul></section>`).join('');
   draw();
 }
-for (const m in MODES) $('mode-' + m).addEventListener('click', () => show(m));
-addEventListener('resize', draw);
+document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => show(b.dataset.set)));
+addEventListener('resize', () => { size(); draw(); });
+const watch = new IntersectionObserver(e => { visible = e[0].isIntersecting; });
+watch.observe(cv);
+size();
 show('aqua');
+requestAnimationFrame(tick);
 }
