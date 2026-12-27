@@ -7,7 +7,7 @@ Information site for the WaterClient launcher. Plain HTML, CSS and JavaScript wi
 - `index.html`: page text
 - `app.js`: module list and pixel-art scene
 - `img/`: logo and launcher pictures
-- `style.css`: layout and the Aqua and Fire colors
+- `style.css`: layout and the Water and Fire colors
 - `fonts/`: self-hosted fonts with their licenses
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
