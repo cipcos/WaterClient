@@ -37,7 +37,7 @@ const MODES = {
         ['Crystal Placement and Breaking Assist', 'Helps place and break end crystals.', 1],
         ['Surround', 'Places obsidian around you.', 1],
         ['Auto Totem', 'Moves a totem to your offhand.', 1],
-        ['Auto Anchor', 'Automates respawn anchor interactions.', 1],
+        ['Auto Anchor', 'Automates respawn anchor interactions. Only in Minecraft 1.21.11 and 26.4.', 1],
         ['Crystal HUD and Range', 'Shows crystal fight information and range.'],
         ['Counters', 'Counts crystals, totems and obsidian.'],
         ['Target HUD', 'Shows information about your target.']
@@ -60,7 +60,7 @@ const MODES = {
       'Combat': [
         ['Aimbot', 'Turns your view toward the nearest player while you hold left click.', 1],
         ['Auto Totem', 'Moves a totem to your offhand.', 1],
-        ['Auto Anchor', 'Automates respawn anchor interactions.', 1],
+        ['Auto Anchor', 'Automates respawn anchor interactions. Only in Minecraft 1.21.11 and 26.4.', 1],
         ['Armor HUD and Totem Counter', 'Shows armor and totems left.'],
         ['Combat HUD and Combat Status', 'Shows fight information on screen.'],
         ['Target HUD and Attack Cooldown', 'Shows your target and when your next hit is ready.'],
