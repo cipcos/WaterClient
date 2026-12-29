@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WaterClient Launcher</title>
-<meta name="claude:search" content="Information website for WaterClient, a third-party Windows launcher and Fabric mod for Minecraft Java Edition. Visitors switch between Water and Fire looks, see launcher pictures and every module, and read how sign-in, stored data and setup work. Bright animated pixel-art sea with a leaping dolphin, or a sunset.">
-<meta name="description" content="WaterClient is a third-party Windows launcher and Fabric mod for Minecraft: Java Edition 1.21.11, 26.2, 26.3 and 26.4. See what it does, how sign-in works and what it stores.">
+<meta name="claude:search" content="Information website for WaterClient, a third-party launcher and Fabric mod for Minecraft Java Edition. Visitors switch between Water and Fire looks, download it for Windows, Mac or Linux, see launcher pictures and every module, and read how sign-in, stored data and setup work. Bright animated pixel-art sea with a leaping dolphin, or a sunset.">
+<meta name="description" content="WaterClient is a third-party launcher and Fabric mod for Minecraft: Java Edition 1.21.11, 26.2, 26.3 and 26.4. Download it for Windows, Mac or Linux.">
 <meta name="theme-color" content="#0072a0">
 <meta property="og:title" content="WaterClient Launcher">
-<meta property="og:description" content="A third-party Windows launcher and Fabric mod for Minecraft: Java Edition. Not an official Minecraft product.">
+<meta property="og:description" content="A third-party launcher and Fabric mod for Minecraft: Java Edition. Not an official Minecraft product.">
 <meta property="og:image" content="https://cipcos.github.io/WaterClient/img/icon-512.png">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@
 <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 <header>
   <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="40" height="40">WaterClient</a>
-  <nav aria-label="Main"><a href="#launcher">Launcher</a><a href="#modules">Modules</a><a href="#signin">Sign-in</a><a href="#privacy">Privacy</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Main"><a href="#download">Download</a><a href="#launcher">Launcher</a><a href="#modules">Modules</a><a href="#signin">Sign-in</a><a href="#privacy">Privacy</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
   <div class="switch small" role="group" aria-label="Choose a look">
     <button id="look-aqua" data-set="aqua" type="button" aria-pressed="true">Water</button>
     <button id="look-fire" data-set="fire" type="button" aria-pressed="false">Fire</button>
@@ -32,12 +32,27 @@
   <div class="card intro">
     <img src="img/icon.svg" alt="WaterClient logo: a pixel-art dolphin leaping in front of the sun" width="96" height="96">
     <h1>One launcher, two ways to play</h1>
-    <p>WaterClient is a Windows launcher and Fabric mod for Minecraft: Java Edition 1.21.11, 26.2, 26.3 and 26.4. Sign in with your own Microsoft account, pick a version and press Play.</p>
-    <p class="actions"><span class="btn off">Download coming soon</span><a class="btn alt" href="#launcher">See the launcher</a></p>
+    <p>WaterClient is a launcher and Fabric mod for Minecraft: Java Edition 1.21.11, 26.2, 26.3 and 26.4, on Windows, Mac and Linux. Sign in with your own Microsoft account, pick a version and press Play.</p>
+    <p class="actions"><a class="btn alt" href="#download">Download</a><a class="btn off" href="#launcher">See the launcher</a></p>
     <p class="small-print">You must own Minecraft: Java Edition.</p>
   </div>
 </section>
 
+<section id="download" class="band tint">
+  <h2>Download WaterClient</h2>
+  <p class="lead">Version 1.0.0. Java is included, so there is nothing else to install. Each download is about 95 MB.</p>
+  <div class="cards gets">
+    <div><h3>Windows</h3><p>64-bit Windows 10 or 11.</p>
+      <p class="actions"><a class="btn alt" href="https://github.com/cipcos/WaterClient/releases/latest/download/WaterClient-windows-x64.zip">Download for Windows</a></p>
+      <ol><li>Right-click the zip and choose Extract All.</li><li>Open <code>WaterClient.bat</code> in the new folder.</li><li>If Windows shows a blue warning, choose More info, then Run anyway.</li></ol></div>
+    <div><h3>Mac</h3><p>macOS 11 or later. To see which chip you have, open the Apple menu and choose About This Mac.</p>
+      <p class="actions"><a class="btn alt" href="https://github.com/cipcos/WaterClient/releases/latest/download/WaterClient-mac-arm64.zip">Apple silicon (M1 or newer)</a><a class="btn alt" href="https://github.com/cipcos/WaterClient/releases/latest/download/WaterClient-mac-intel.zip">Intel</a></p>
+      <ol><li>Open the zip and drag WaterClient to Applications.</li><li>Open it once and close the warning.</li><li>Go to System Settings, Privacy &amp; Security, and choose Open Anyway.</li></ol></div>
+    <div><h3>Linux</h3><p>64-bit Intel or AMD, with a desktop.</p>
+      <p class="actions"><a class="btn alt" href="https://github.com/cipcos/WaterClient/releases/latest/download/WaterClient-linux-x64.tar.gz">Download for Linux</a></p>
+      <ol><li>Extract the file.</li><li>Run <code>WaterClient</code> in the new folder.</li><li>To add it to your app menu, run <code>add-to-menu.sh</code>.</li></ol></div>
+  </div>
+</section>
 <section id="launcher" class="band">
   <h2>Everything in one window</h2>
   <div class="feature">
@@ -83,11 +98,13 @@
 </section>
 
 <section id="privacy" class="band tint">
-  <h2>Your account data stays on your PC</h2>
+  <h2>Your account data stays on your computer</h2>
   <div class="split cards">
     <div>
       <h3>What is stored</h3>
-      <p>Your sign-in tokens are saved in <code>%APPDATA%\AquaClient\accounts.dat</code>. Windows encrypts the file so that only your Windows user on that PC can read it. If Windows encryption fails, the launcher uses AES-256-GCM with a key file kept beside it, and says so in its logs. Your settings and play time are saved on your PC too.</p>
+      <p>Your sign-in tokens are saved in <code>%APPDATA%\AquaClient\accounts.dat</code>. Windows encrypts the file so that only your Windows user on that PC can read it. If Windows encryption fails, the launcher uses AES-256-GCM with a key file kept beside it, and says so in its logs.</p>
+      <p>On Mac and Linux the file is <code>~/.aquaclient/accounts.dat</code>. It is encrypted with AES-256-GCM, and the key file beside it can be read only by your own user on that computer.</p>
+      <p>Your settings and play time are saved on your computer too.</p>
       <h3>How to delete it</h3>
       <p>Choose Log out in the launcher to delete that account's tokens.</p>
     </div>
@@ -95,7 +112,7 @@
       <h3>What is not collected</h3>
       <p>WaterClient doesn't track you. The mod sends no information about you or how you play to its makers. The launcher uses your account details only to sign you in with Microsoft and Minecraft, and never sends them to the makers of WaterClient.</p>
       <h3>What to know</h3>
-      <p>Like other launchers, WaterClient passes the Minecraft access token to the game when it starts, so other programs running as your Windows user could read it. It is hidden in the logs and expires after about 24 hours.</p>
+      <p>Like other launchers, WaterClient passes the Minecraft access token to the game when it starts, so other programs running as your user could read it. It is hidden in the logs and expires after about 24 hours.</p>
     </div>
   </div>
   <h3>Services the launcher connects to</h3>
@@ -111,7 +128,7 @@
   <h2>From sign-in to in-game</h2>
   <div class="split">
     <ol class="steps">
-      <li>Start the launcher and sign in with the Microsoft account that owns Minecraft: Java Edition.</li>
+      <li>Download WaterClient, open it and sign in with the Microsoft account that owns Minecraft: Java Edition.</li>
       <li>Pick 26.4, 26.3, 26.2 or 1.21.11 and choose how much memory to use.</li>
       <li>Press Play. The launcher downloads the game, Fabric and Java from their official sources and checks the files.</li>
       <li>In game, press Right Shift to open the menu.</li>
@@ -119,7 +136,7 @@
     <div>
       <h3>What you need</h3>
       <ul>
-        <li>Windows 10 or 11, 64-bit</li>
+        <li>64-bit Windows 10 or 11, macOS 11 or later, or 64-bit Linux on Intel or AMD</li>
         <li>A Microsoft account that owns Minecraft: Java Edition</li>
         <li>An internet connection for sign-in and the first install</li>
       </ul>
@@ -133,8 +150,8 @@
   <details open><summary>Can I use it without buying Minecraft?</summary><p>No. The launcher checks that your account owns Java Edition. Xbox Game Pass accounts with a Java profile also work.</p></details>
   <details><summary>Can I be banned for using it?</summary><p>Yes. Servers set their own rules, and most ban modules such as ESP, tracers, Freecam, aim assistance and combat automation. Check the rules before you join.</p></details>
   <details><summary>Does it include a copy of Minecraft?</summary><p>No. The launcher downloads the game from Mojang's own servers after you sign in.</p></details>
-  <details><summary>Does it work on Mac or Linux?</summary><p>No. WaterClient is built for 64-bit Windows 10 and 11.</p></details>
-  <details><summary>When can I download it?</summary><p>There is no release date yet. The download will appear on this page when it's ready.</p></details>
+  <details><summary>Does it work on Mac or Linux?</summary><p>Yes. There are downloads for Macs with Apple silicon, Macs with Intel, and 64-bit Linux on Intel or AMD. Linux on ARM isn't supported.</p></details>
+  <details><summary>Why does my computer warn me about the download?</summary><p>WaterClient isn't signed with a paid Windows or Apple developer certificate, so both show a warning the first time you open it. The steps are under <a href="#download">Download</a>. Only download WaterClient from this page.</p></details>
 </section>
 </main>
 
