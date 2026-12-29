@@ -19,7 +19,7 @@
 <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 <header>
   <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="40" height="40">WaterClient</a>
-  <nav aria-label="Main"><a href="#launcher">Launcher</a><a href="#modules">Modules</a><a href="#signin">Sign-in</a><a href="#privacy">Privacy</a><a href="#setup">Setup</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#launcher">Launcher</a><a href="#modules">Modules</a><a href="#signin">Sign-in</a><a href="#privacy">Privacy</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
   <div class="switch small" role="group" aria-label="Choose a look">
     <button id="look-aqua" data-set="aqua" type="button" aria-pressed="true">Water</button>
     <button id="look-fire" data-set="fire" type="button" aria-pressed="false">Fire</button>
@@ -34,16 +34,15 @@
     <h1>One launcher, two ways to play</h1>
     <p>WaterClient is a Windows launcher and Fabric mod for Minecraft: Java Edition 1.21.11, 26.2, 26.3 and 26.4. Sign in with your own Microsoft account, pick a version and press Play.</p>
     <p class="actions"><span class="btn off">Download coming soon</span><a class="btn alt" href="#launcher">See the launcher</a></p>
-    <p class="small-print">Sign-in needs Mojang's approval before release. You must own Minecraft: Java Edition.</p>
+    <p class="small-print">You must own Minecraft: Java Edition.</p>
   </div>
 </section>
 
 <section id="launcher" class="band">
   <h2>Everything in one window</h2>
   <div class="feature">
-    <img class="shot aqua-only" src="img/play-aqua.webp" width="1040" height="640" alt="The launcher's Play page in the Water look, with version, memory and a yellow Play button">
-    <img class="shot fire-only" src="img/play-fire.webp" width="1040" height="640" alt="The launcher's Play page in the Fire look while the game downloads">
-    <div><h3>Pick a version and play</h3><p>Choose Minecraft 26.4, 26.3, 26.2 or 1.21.11, set the memory and press Play. The launcher downloads what the game needs and shows its progress.</p></div>
+    <img class="shot" src="img/play.webp" width="1040" height="680" alt="The launcher's Play page: a pixel-art sea with a dolphin, a version and memory picker and a yellow Play button">
+    <div><h3>Pick a version and play</h3><p>Choose Minecraft 26.4, 26.3, 26.2 or 1.21.11, set the memory and press Play. The launcher downloads what the game needs and shows its progress. The more you play, the more sea creatures move into your reef.</p></div>
   </div>
   <div class="feature flip">
     <img class="shot" src="img/mods.webp" width="1040" height="640" loading="lazy" alt="The Mods page with buttons to add mods and resource packs">
@@ -53,7 +52,7 @@
     <img class="shot" src="img/warning.webp" width="1040" height="640" loading="lazy" alt="A warning that asks whether to turn on Block ESP, with a highlighted Keep it off button">
     <div><h3>Know the rules before you turn it on</h3><p>Switch WaterClient's own features on or off before you start the game. If a feature has a server-rules warning, you see it the first time you turn that feature on.</p></div>
   </div>
-  <p class="small-print">Launcher pictures show sample accounts and mods.</p>
+  <p class="small-print">Launcher pictures show sample accounts and mods. The two Mods pictures show an earlier layout.</p>
 </section>
 
 <section id="modules" class="band tint">
@@ -67,6 +66,7 @@
     <button id="mode-fire" data-set="fire" type="button" aria-pressed="false">Fire</button>
   </div>
   <p id="about" aria-live="polite"></p>
+  <label class="find" for="find">Find a module <input id="find" type="search" placeholder="Try auto or HUD" autocomplete="off"></label>
   <div id="list"></div>
   <noscript><p>The module list needs JavaScript.</p></noscript>
 </section>
@@ -87,7 +87,7 @@
   <div class="split cards">
     <div>
       <h3>What is stored</h3>
-      <p>Your sign-in tokens are saved in <code>%APPDATA%\AquaClient\accounts.dat</code>. Windows encrypts the file so that only your Windows user on that PC can read it. If Windows encryption fails, the launcher uses AES-256-GCM with a key file kept beside it, and says so in its logs.</p>
+      <p>Your sign-in tokens are saved in <code>%APPDATA%\AquaClient\accounts.dat</code>. Windows encrypts the file so that only your Windows user on that PC can read it. If Windows encryption fails, the launcher uses AES-256-GCM with a key file kept beside it, and says so in its logs. Your settings and play time are saved on your PC too.</p>
       <h3>How to delete it</h3>
       <p>Choose Log out in the launcher to delete that account's tokens.</p>
     </div>
@@ -134,22 +134,13 @@
   <details><summary>Can I be banned for using it?</summary><p>Yes. Servers set their own rules, and most ban modules such as ESP, tracers, Freecam, aim assistance and combat automation. Check the rules before you join.</p></details>
   <details><summary>Does it include a copy of Minecraft?</summary><p>No. The launcher downloads the game from Mojang's own servers after you sign in.</p></details>
   <details><summary>Does it work on Mac or Linux?</summary><p>No. WaterClient is built for 64-bit Windows 10 and 11.</p></details>
-  <details><summary>When can I download it?</summary><p>There is no release date yet. The Minecraft sign-in service only accepts apps that Mojang has approved, so the release depends on that approval.</p></details>
+  <details><summary>When can I download it?</summary><p>There is no release date yet. The download will appear on this page when it's ready.</p></details>
 </section>
 </main>
 
-<footer id="contact" class="band panel">
-  <div class="split">
-    <div>
-      <h2>Contact</h2>
-      <dl>
-        <div><dt>Publisher</dt><dd>Ciprian Costăchescu</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:cipcos@live.com">cipcos@live.com</a></dd></div>
-      </dl>
-    </div>
-    <p>WaterClient was previously called AquaClient.</p>
-    <p>WaterClient is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p>
-  </div>
+<footer class="band panel">
+  <p>WaterClient was previously called AquaClient.</p>
+  <p>WaterClient is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p>
 </footer>
 <script src="app.js"></script>
 </body>

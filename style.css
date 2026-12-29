@@ -38,7 +38,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 .feature p{margin:0}
 .flip .shot{order:2}
 .shot{display:block;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 18px 40px -18px rgb(0 40 60/.45)}
-[data-mode=aqua] .fire-only,[data-mode=fire] .aqua-only{display:none}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
 .cards{gap:20px;margin-bottom:28px}
 .cards>div{background:var(--card);border-radius:20px;padding:24px 26px}
@@ -77,3 +76,5 @@ details p{padding-bottom:8px}
 @media(max-width:760px){.feature,.split{grid-template-columns:minmax(0,1fr)}.flip .shot{order:0}.chain{grid-template-columns:1fr 1fr}.hero{min-height:0;align-items:end;padding-block:250px 28px}}
 @media(max-width:440px){.brand{font-size:29px;gap:8px}.brand img{width:32px}header{column-gap:8px}.small button{padding:0 9px;font-size:21px}.chain{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.find{display:block;max-width:440px;font-weight:600}
+.find input{display:block;width:100%;min-height:48px;margin-top:6px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:400}
