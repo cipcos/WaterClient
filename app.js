@@ -2,7 +2,7 @@
 // Module entries: [name, description, marked Restricted?]
 const MODES = {
   aqua: {
-    about: 'Water has 51 modules for finding things, exploring, moving and saving time.',
+    about: 'Water has 52 modules for finding things, exploring, moving and saving time.',
     groups: {
       'Visual': [
         ['Block ESP', 'Highlights chosen blocks through walls.', 1],
@@ -10,6 +10,7 @@ const MODES = {
         ['Stash Scanner', 'Finds groups of shulker boxes and ender chests in your render distance, including buried ones.', 1],
         ['Block Pattern Scanner', 'Finds blocks only players place: player-made blocks underground, sideways deepslate and sideways logs.', 1],
         ['Grown Amethyst Tracker', 'Finds geodes full of grown amethyst clusters. They only grow in loaded chunks, so a base is likely nearby.', 1],
+        ['Sus Chunks', 'Marks chunks that show signs of players, with a score and the reasons.', 1],
         ['ESP Search', 'Search and highlight blocks, players, mobs and dropped items.', 1],
         ['Tracers', 'Lines from your view to players, mobs, items and blocks.', 1],
         ['Fullbright', 'See in the dark.'],
