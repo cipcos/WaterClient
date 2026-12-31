@@ -80,4 +80,3 @@ details p{padding-bottom:8px}
 .find input{display:block;width:100%;min-height:48px;margin-top:6px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:400}
 .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
 .gets h3{margin-top:0}.gets ol{margin:16px 0 0;padding-left:1.3em}.gets li{padding:0 0 6px 4px}
-#water-items .actions{margin:18px 0}
