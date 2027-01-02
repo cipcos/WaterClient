@@ -2,7 +2,7 @@
 // Module entries: [name, description, marked Restricted?]
 const MODES = {
   aqua: {
-    about: 'Water has 52 modules for finding things, exploring, moving and saving time.',
+    about: 'Water has 60 modules for finding things, exploring, moving and saving time.',
     groups: {
       'Visual': [
         ['Block ESP', 'Highlights chosen blocks through walls.', 1],
@@ -23,7 +23,10 @@ const MODES = {
         ['Logout Spots', 'Marks where nearby players logged out.', 1],
         ['Light Overlay', 'Marks dark spots where monsters can spawn.'],
         ['Breadcrumbs', 'Draws a trail where you have walked.'],
-        ['Zoom', 'Hold a key to zoom in.']
+        ['Zoom', 'Hold a key to zoom in.'],
+        ['No Hurt Cam', 'Stops the screen tilting when you are hit.'],
+        ['Free Look', 'Hold a key to look around without turning your player.', 1],
+        ['Name Protect', 'Hides your name on your own screen, for recording.']
       ],
       'Movement': [
         ['Freecam', 'Fly the camera freely while your player stays put.', 1],
@@ -32,12 +35,14 @@ const MODES = {
         ['Water Walk', 'Walk on water. Sneak to go down.', 1],
         ['Air Guard', 'Swims you up before you run out of air.', 1],
         ['Auto Walk', 'Keeps walking forward without holding the key.', 1],
-        ['Safe Walk', 'You can\'t walk off edges, without sneaking.', 1],
+        ['Safe Walk', 'Sneaks for you at edges, so you can\'t walk off.', 1],
         ['Parkour', 'Jumps by itself at the edge of a block.', 1],
         ['Bunny Hop', 'Keeps jumping while you run.', 1],
-        ['Step', 'Walk up full blocks without jumping.', 1],
+        ['Step', 'Gets you up full blocks without pressing jump.', 1],
         ['Spider', 'Climb walls by walking into them.', 1],
-        ['Flight', 'Fly like in creative mode. Double-tap jump to take off.', 1]
+        ['Flight', 'Fly like in creative mode. Double-tap jump to take off.', 1],
+        ['Speed', 'Move faster.', 1],
+        ['Free Look', 'Hold a key to look around without turning your player.', 1]
       ],
       'On-screen info': [
         ['Coordinates', 'Your XYZ position.'],
@@ -63,12 +68,16 @@ const MODES = {
         ['Scaffold', 'Builds a bridge under you while you walk.', 1],
         ['Chest Stealer', 'Empties a chest into your inventory when you open it.', 1],
         ['Hotbar Refill', 'Refills the stack in your hand from your inventory.', 1],
-        ['Death Marker', 'Saves the place where you died.']
+        ['Death Marker', 'Saves the place where you died.'],
+        ['Friends', 'Aimbot and Trigger Bot leave your friends alone.'],
+        ['Player Detector', 'Alerts you when a player comes into view range.', 1],
+        ['Auto GG', 'Says gg when a player you were fighting dies.', 1],
+        ['Fast Place', 'Places blocks faster while you hold the button.', 1]
       ]
     }
   },
   fire: {
-    about: 'Fire has 57 modules for player-versus-player fights. Some appear in more than one group.',
+    about: 'Fire has 65 modules for player-versus-player fights. Some appear in more than one group.',
     groups: {
       'Crystal': [
         ['Crystal HUD', 'Crystal PvP supplies at a glance.'],
@@ -83,7 +92,8 @@ const MODES = {
         ['Auto Totem', 'Refills your offhand with a totem.', 1],
         ['Auto Anchor', 'Automatically charges and activates the targeted anchor.', 1],
         ['Hole ESP', 'Marks holes that are safe from crystals: green bedrock, orange obsidian.', 1],
-        ['Target HUD', 'Name, health, armor and distance of your target.']
+        ['Target HUD', 'Name, health, armor and distance of your target.'],
+        ['Inventory Totem', 'Opening your inventory moves a totem to your offhand.', 1]
       ],
       'Mace': [
         ['Totem Counter', 'How many totem items you carry.'],
@@ -113,7 +123,8 @@ const MODES = {
         ['Auto Clicker', 'Clicks repeatedly while you hold the mouse button.', 1],
         ['Auto Weapon', 'Switches to your best weapon when you aim at a target.', 1],
         ['W-Tap', 'Resets your sprint after each hit for more knockback.', 1],
-        ['Damage Numbers', 'Shows how much damage each hit does.']
+        ['Damage Numbers', 'Shows how much damage each hit does.'],
+        ['Auto Pot', 'Throws healing potions when your health is low.', 1]
       ],
       'Combat': [
         ['Custom Crosshair', 'Shape, size and color of your crosshair.'],
@@ -143,7 +154,10 @@ const MODES = {
         ['Auto Armor', 'Puts on the best armor in your inventory.', 1],
         ['Auto Log', 'Disconnects when your health gets low.', 1],
         ['Damage Numbers', 'Shows how much damage each hit does.'],
-        ['Low Health Alert', 'Red screen edges and a sound when your health is low.']
+        ['Low Health Alert', 'Red screen edges and a sound when your health is low.'],
+        ['No Hurt Cam', 'Stops the screen tilting when you are hit.'],
+        ['Auto Pot', 'Throws healing potions when your health is low.', 1],
+        ['Inventory Totem', 'Opening your inventory moves a totem to your offhand.', 1]
       ],
       'Utility': [
         ['Waypoint Manager', 'Named waypoints with beams and distance.'],
@@ -152,7 +166,12 @@ const MODES = {
         ['TPAHere Manager', 'Sends repeated /tpahere requests and tracks the replies.', 1],
         ['Auto Eat', 'Eats food from your hotbar when you get hungry.', 1],
         ['Hotbar Refill', 'Refills the stack in your hand from your inventory.', 1],
-        ['Death Marker', 'Saves the place where you died.']
+        ['Death Marker', 'Saves the place where you died.'],
+        ['Friends', 'Aimbot and Trigger Bot leave your friends alone.'],
+        ['Player Detector', 'Alerts you when a player comes into view range.', 1],
+        ['Auto GG', 'Says gg when a player you were fighting dies.', 1],
+        ['Name Protect', 'Hides your name on your own screen, for recording.'],
+        ['Fast Place', 'Places blocks faster while you hold the button.', 1]
       ]
     }
   }
